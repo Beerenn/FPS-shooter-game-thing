@@ -69,14 +69,17 @@ public class PlayerInteract : MonoBehaviour
                 canInteract = true;
             }
         }
+            if (input.currentActionMap.name == "Gameplay")
+            {
+            if (canInteract && lookingAtInteractable)
+            {
+                crosshairManager.SetCrosshair(CrosshairManager.Crosshair.CanInteract);
+            }
+            else
+            {
+                crosshairManager.SetCrosshair(CrosshairManager.Crosshair.Normal);
+            }            
+        }
 
-        if (canInteract && lookingAtInteractable)
-        {
-            crosshairManager.SetCrosshair(CrosshairManager.Crosshair.CanInteract);
-        }
-        else
-        {
-            crosshairManager.SetCrosshair(CrosshairManager.Crosshair.Normal);
-        }
     }
 }

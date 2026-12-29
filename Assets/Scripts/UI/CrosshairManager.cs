@@ -8,7 +8,8 @@ public class CrosshairManager : MonoBehaviour
     public enum Crosshair
     {
         CanInteract,
-        Normal
+        Normal,
+        None
     }
 
     public void SetCrosshair(Crosshair crosshair)
@@ -18,9 +19,14 @@ public class CrosshairManager : MonoBehaviour
             normalCrosshair.SetActive(false);
             canInteractCrosshair.SetActive(true);
         }
-        else
+        else if (crosshair == Crosshair.Normal)
         {
             normalCrosshair.SetActive(true);
+            canInteractCrosshair.SetActive(false);
+        }
+        else
+        {
+            normalCrosshair.SetActive(false);
             canInteractCrosshair.SetActive(false);
         }
     }

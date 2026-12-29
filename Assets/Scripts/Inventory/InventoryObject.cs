@@ -1,81 +1,39 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static PlayerInventory;
 
 public class InventoryObject : MonoBehaviour
 {
-    public List<Slot> items = new List<Slot>();
-    [SerializeField] private Transform displaysHolder;
-    [SerializeField] private Transform invenPlacement;
-    private InventoryDisplay invenDisplay;
+    [SerializeField] public Vector2 size;
+    [SerializeField] public Transform origin;
 
-    public List<InventoryDisplaySlotScript> displaySlots;
-    private bool isOpen;
+    public Transform cameraPlacementTarget;
+    public float snapSize = 0.05f;
 
     void Start()
     {
-        invenDisplay = FindAnyObjectByType<InventoryDisplay>();
+        size.x =
+            Mathf.Round(origin.lossyScale.x / snapSize) * snapSize;
+        size.y =
+            Mathf.Round(origin.lossyScale.z / snapSize) * snapSize;
 
-        GetDisplayItems();
-        PopulateInventorySlots();
-    }
-
-    private void GetDisplayItems()
-    {
-        foreach (Transform child in displaysHolder)
-        {
-            InventoryDisplaySlotScript displaySlot = child.GetComponent<InventoryDisplaySlotScript>();
-        
-            displaySlots.Add(displaySlot);
-        }
-    }
-    private void PopulateInventorySlots()
-    {
-        foreach (InventoryDisplaySlotScript displaySlot in displaySlots)
-        {
-            if (displaySlot.slotType == InventoryDisplaySlotScript.SlotType.bag)
-            {
-                Slot newSlot = new Slot
-                {
-                    containedItemType = displaySlot.type,
-                    itemContained = null
-                };
-                items.Add(newSlot);
-            }
-        }
-    }
-    void SetInventoryLayer(bool value)
-    {
-        foreach (InventoryDisplaySlotScript displaySlot in displaySlots)
-        {
-            if (displaySlot.displayObject == null) {continue;}
-            if (value)
-            {
-                displaySlot.displayObject.layer = 7;   
-            }
-            else
-            {
-                displaySlot.displayObject.layer = 0;
-            }
-        }
-    }
-    void Update()
-    {
-        if (!invenDisplay.spawned && isOpen)
-        {
-            Close();
-        }
+        origin.localScale = new Vector3(size.x, origin.localScale.y, size.y);
     }
 
-    public void Open()
+    public void AddItem(Item item)
     {
-        isOpen = true;
-        SetInventoryLayer(true);
-        invenDisplay.OpenInventory(true, invenPlacement);
+        GameObject newItem = Instantiate(item.displayPrefab, origin.position, origin.rotation);
+
+        newItem.transform.parent = origin;
     }
-    public void Close()
+    public void RemoveItem(Item item)
     {
-        SetInventoryLayer(false);
-        isOpen = false;
+        foreach (Transform child in origin)
+        {
+            if (GetComponent<InventoryItem>().item == item)
+            {
+                Destroy(child.gameObject);
+                break;
+            }
+        }
     }
 }

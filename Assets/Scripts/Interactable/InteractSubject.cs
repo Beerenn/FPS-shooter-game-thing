@@ -12,23 +12,29 @@ public class InteractSubject : MonoBehaviour
 
     private float interactColliderRadius = 1f;
 
-    [HideInInspector] public InteractionType interactType = InteractionType.pickup;
-    [HideInInspector] public Item item;
+    public InteractionType interactType = InteractionType.pickup;
+    public Item item;
+    [SerializeField] private GameObject inventory;
+    private InventoryControls inventoryControls;
+    private CameraManager cameraManager;
+    private Transform player;
 
-
-    private InventoryObject inventoryObject;
-
-    private PlayerInventory inven;
 
     void Start()
     {
-        gameObject.layer = 6;
-        inven = FindAnyObjectByType<PlayerInventory>();
+        player = FindAnyObjectByType<PlayerMovement>().transform;
 
-        if (interactType == InteractionType.inventoryObject)
+        inventoryControls = player.GetComponent<InventoryControls>();
+
+        if (inventory != null)
         {
-            inventoryObject = GetComponent<InventoryObject>();
+            inventory.SetActive(false);
         }
+
+        cameraManager = FindAnyObjectByType<CameraManager>();
+        
+
+        gameObject.layer = 6;
 
         SphereCollider interactCollider = gameObject.AddComponent<SphereCollider>();
         interactCollider.isTrigger = true;
@@ -39,37 +45,14 @@ public class InteractSubject : MonoBehaviour
     {
         if (interactType == InteractionType.pickup)
         {
-            if (inven.addItem(item))
-            {
-                Destroy(gameObject);
-            }
+            inventoryControls.HoldItem(item);
+            Destroy(gameObject);
         }
 
         if (interactType == InteractionType.inventoryObject)
         {
-            inventoryObject.Open();
+            inventory.SetActive(true);
+            cameraManager.InventoryMode(true, inventory.GetComponent<InventoryObject>());
         }
-    }
-
-    [CustomEditor(typeof(InteractSubject))]
-    public class Interact_editor : Editor
-    {
-        public override void OnInspectorGUI()
-        {
-            base.OnInspectorGUI();
-
-            var script = (InteractSubject)target;
-            
-            script.interactType = (InteractionType)EditorGUILayout.EnumPopup("Interaction Type", script.interactType);
-        
-            if (script.interactType == InteractionType.pickup)
-            {
-                script.item = EditorGUILayout.ObjectField("Item: ", script.item, typeof(Item),allowSceneObjects:false) as Item;
-            }
-            if (script.interactType == InteractionType.inventoryObject)
-            {
-                // If nececssary, put variables for only Inventory Objects here
-            }
-        } 
     }
 }

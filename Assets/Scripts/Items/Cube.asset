@@ -10,8 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9fab57458ca93af4da299f931a885e71, type: 3}
-  m_Name: Bullet-proof-vest
+  m_Name: Cube
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemType: 3
+  itemType: 0
   armorType: 1
-  prefab: {fileID: 8584333555041487809, guid: 10763a4deaa1d344e8cfc4b88e47ee96, type: 3}
+  equipPrefab: {fileID: 5894754767703015494, guid: 488e2ac0d2a2c7344a4ba22047971b43, type: 3}
+  dropPrefab: {fileID: 1655686999401406468, guid: b20054fb0bd565e4cb5fbd326250122a, type: 3}
+  displayPrefab: {fileID: 6777667888541659133, guid: 1924541483bc9b340a31cafdfa7d753f, type: 3}
+  currentGameObject: {fileID: 0}

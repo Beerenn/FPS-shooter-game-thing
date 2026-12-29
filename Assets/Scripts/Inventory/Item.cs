@@ -9,8 +9,7 @@ public class Item : ScriptableObject
         weapon,
         ammo,
         consumable,
-        armor,
-        ANY
+        armor
     }
 
     public enum ArmorType
@@ -25,7 +24,9 @@ public class Item : ScriptableObject
     [Tooltip("Define item type.")]
     public ItemType itemType; 
     [HideInInspector] public ArmorType armorType; 
-    public GameObject prefab;
+    public GameObject equipPrefab;
+    public GameObject dropPrefab;
+    public GameObject displayPrefab;
 
 
     [CustomEditor(typeof(Item))]
