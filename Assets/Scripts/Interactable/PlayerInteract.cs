@@ -29,7 +29,7 @@ public class PlayerInteract : MonoBehaviour
 
     private void lookAtRay()
     {
-        if(Physics.Raycast(transform.position, transform.forward, out hit, interactRange, whatIsNotPlayer, QueryTriggerInteraction.Collide))
+        if(Utils.RaycastWithDebug(transform.position, transform.forward, out hit, interactRange, whatIsNotPlayer, QueryTriggerInteraction.Collide, duration: 0.2f))
         {
             lookingAtInteractable = hit.transform.GetComponent<InteractSubject>() != null;
         }

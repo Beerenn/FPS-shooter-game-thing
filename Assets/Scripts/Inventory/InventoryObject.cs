@@ -21,9 +21,9 @@ public class InventoryObject : MonoBehaviour
 
     public void AddItem(Item item)
     {
-        GameObject newItem = Instantiate(item.displayPrefab, origin.position, origin.rotation);
+        // GameObject newItem = Instantiate(item.displayPrefab, origin.position, origin.rotation);
 
-        newItem.transform.parent = origin;
+        // newItem.transform.parent = origin;
     }
     public void RemoveItem(Item item)
     {

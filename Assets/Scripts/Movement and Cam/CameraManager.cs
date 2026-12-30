@@ -9,7 +9,7 @@ public class CameraManager : MonoBehaviour
     [Range(0.0f,1.0f)]
     [SerializeField] private float sens = 0.5f;
 
-    private InventoryControls inventoryControls;
+    // private InventoryControls inventoryControls;
 
     private InputAction lookAction;
     private float rotationAngleY;
@@ -19,7 +19,7 @@ public class CameraManager : MonoBehaviour
 
     void Start()
     {
-        inventoryControls = FindAnyObjectByType<InventoryControls>();
+        // inventoryControls = FindAnyObjectByType<InventoryControls>();
 
         lookAction = input.actions["Look"];
         Cursor.lockState = CursorLockMode.Locked;
@@ -61,7 +61,7 @@ public class CameraManager : MonoBehaviour
 
             input.SwitchCurrentActionMap("Inventory");
 
-            inventoryControls.OpenInventoryControls(inventoryObject);
+            // inventoryControls.OpenInventoryControls(inventoryObject);
         }
         else
         {

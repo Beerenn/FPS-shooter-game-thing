@@ -15,7 +15,7 @@ public class InteractSubject : MonoBehaviour
     public InteractionType interactType = InteractionType.pickup;
     public Item item;
     [SerializeField] private GameObject inventory;
-    private InventoryControls inventoryControls;
+    // private InventoryControls inventoryControls;
     private CameraManager cameraManager;
     private Transform player;
 
@@ -24,7 +24,7 @@ public class InteractSubject : MonoBehaviour
     {
         player = FindAnyObjectByType<PlayerMovement>().transform;
 
-        inventoryControls = player.GetComponent<InventoryControls>();
+        // inventoryControls = player.GetComponent<InventoryControls>();
 
         if (inventory != null)
         {
@@ -45,7 +45,7 @@ public class InteractSubject : MonoBehaviour
     {
         if (interactType == InteractionType.pickup)
         {
-            inventoryControls.HoldItem(item);
+            // inventoryControls.HoldItem(item);
             Destroy(gameObject);
         }
 
