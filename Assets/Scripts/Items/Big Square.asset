@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fab57458ca93af4da299f931a885e71, type: 3}
+  m_Name: Big Square
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  equipPrefab: {fileID: 5894754767703015494, guid: 488e2ac0d2a2c7344a4ba22047971b43, type: 3}
+  dropPrefab: {fileID: 1655686999401406468, guid: b20054fb0bd565e4cb5fbd326250122a, type: 3}
+  inventoryPrefab: {fileID: 6030109786202885327, guid: a4f66bbaaa802b4479a920f981b46f0c, type: 3}
+  width: 2
+  height: 2

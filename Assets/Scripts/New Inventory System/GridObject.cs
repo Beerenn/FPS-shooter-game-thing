@@ -1,19 +1,34 @@
 using UnityEngine;
 
-public class GridObject {
-    private Item placedItem;
+public class GridObject
+{
+    private PlacedItem placedItem;
+    private Grid parentGrid;
+    private Vector2Int cell;
 
     public void ClearPlacedItem()
     {
         placedItem = null;
     }
 
-    public void SetPlacedItem(Item item)
+    public Vector2Int GetCell()
     {
+        return cell;
+    }
+
+    public void Initialize(Grid parentGrid, Vector2Int cell)
+    {
+        this.parentGrid = parentGrid;
+        this.cell = cell;
+    }
+
+    public void SetPlacedItem(PlacedItem item)
+    {
+
         placedItem = item;
     }
 
-    public Item GetPlacedItem()
+    public PlacedItem GetPlacedItem()
     {
         return placedItem;
     }

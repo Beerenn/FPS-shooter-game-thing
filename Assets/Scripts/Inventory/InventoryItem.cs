@@ -35,4 +35,5 @@ public class InventoryItem : MonoBehaviour
             intersections--;
         }
     }
+
 }

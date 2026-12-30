@@ -1,9 +1,9 @@
-using Unity.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Grid
 {
-    private Transform origin;
+    public Transform origin;
     private int width;
     private int height;
     private float cellSize;
@@ -20,7 +20,6 @@ public class Grid
         gridArray = new int[width, height];
         gridObjectsArray = new GridObject[width, height];
 
-        VisualizeGrid();
         InitializeGridObjectsArray();
         AdjustBackCollider();
     }
@@ -31,7 +30,10 @@ public class Grid
         {
             for (int y = 0; y < gridArray.GetLength(1); y++)
             {
-                gridObjectsArray[x, y] = new GridObject{};
+                gridObjectsArray[x, y] = new GridObject();
+
+                gridObjectsArray[x, y].Initialize(this, new Vector2Int(x,y));
+                
             }
         }
     }
@@ -63,12 +65,12 @@ public class Grid
 
     public Vector3 GetGridCenterLocal()
     {
-        Vector3 cornerPos = GetLocalPosFromCell(width, height);
+        Vector3 cornerPos = GetWorldPosFromCell(width, height);
 
         Vector3 gridCenter= new Vector3(
-            x: (cornerPos.x - origin.position.x) / 2,
-            y: (cornerPos.y - origin.position.y) / 2,
-            z: (cornerPos.z - origin.position.z) / 2
+            x: (cornerPos.x + origin.position.x) / 2,
+            y: (cornerPos.y + origin.position.y) / 2,
+            z: (cornerPos.z + origin.position.z) / 2
         );
 
         return origin.InverseTransformPoint(gridCenter);
@@ -146,5 +148,18 @@ public class Grid
     {
         GetGridPos(worldPosition, out int x, out int y);
         return GetGridObject(x, y);
+    }
+
+    public bool AreCellsEmpty(List<Vector2Int> cells)
+    {
+        foreach (Vector2Int cell in cells)
+        {
+            if (GetGridObject(cell.x, cell.y) == null || GetGridObject(cell.x, cell.y).HasPlacedItem())
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

@@ -47,19 +47,19 @@
 
 //         cam = FindAnyObjectByType<CameraManager>().GetComponentInChildren<Camera>();
 
-//         input = FindAnyObjectByType<PlayerInput>();
+        // input = FindAnyObjectByType<PlayerInput>();
 
-//         mousePos = input.actions["Mouse Position"];
-//         clickAction = input.actions["Click"];
-//         useAction = input.actions["Equip"];
-//         grabAction = input.actions["Grab"];
-//         dropGameAction = input.actions["Drop1"];
-//         dropInvenAction = input.actions["Drop"];
-//         exitAction = input.actions["Exit"];
+        // mousePos = input.actions["Mouse Position"];
+        // clickAction = input.actions["Click"];
+        // useAction = input.actions["Equip"];
+        // grabAction = input.actions["Grab"];
+        // dropGameAction = input.actions["Drop1"];
+        // dropInvenAction = input.actions["Drop"];
+        // exitAction = input.actions["Exit"];
 
-//         Inventory = input.actions.FindActionMap("Inventory");
+        // Inventory = input.actions.FindActionMap("Inventory");
 
-//         Inventory.Disable();
+        // Inventory.Disable();
 //     }
 
 //     void Update()
