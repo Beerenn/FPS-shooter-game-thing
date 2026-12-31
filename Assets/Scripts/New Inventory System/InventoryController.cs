@@ -1,3 +1,4 @@
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class InventoryController : MonoBehaviour
@@ -10,12 +11,14 @@ public class InventoryController : MonoBehaviour
     [SerializeField] private Item testItem;
     private Item selectedItem;
     private Transform draggedTransform;
+    private PlacedItem.Dir draggedItemDir;
 
     private PlayerInput input;
     private InputAction mousePos;
     private InputAction clickAction;
     private InputAction useAction;
     private InputAction grabAction;
+    private InputAction rotateAction;
     private InputAction exitAction;
     private InputAction dropAction;
 
@@ -38,6 +41,7 @@ public class InventoryController : MonoBehaviour
         clickAction = input.actions["Click"];
         useAction = input.actions["Equip"];
         grabAction = input.actions["Grab"];
+        rotateAction = input.actions["Rotate"];
         dropAction = input.actions["Drop"];
         exitAction = input.actions["Exit"];
 
@@ -48,18 +52,29 @@ public class InventoryController : MonoBehaviour
     {
         if (useAction.WasPressedThisFrame())
         {
-            grid.GetGridPos(Utils.GetMouseWorldPosition(), out int x, out int y);
+            grid.GetGridPosFromWorld(Utils.GetMouseWorldPosition(), out int x, out int y);
             PlaceGridObject(grid.GetWorldPosFromCell(x, y), testItem);
         }
 
         if (clickAction.WasPressedThisFrame())
         {
-            InitiateDrag(grid.GetGridObject(Utils.GetMouseWorldPosition()));
+            GridObject tempGridObject = grid.GetGridObject(Utils.GetMouseWorldPosition());
+            if (tempGridObject != null)
+            {
+                InitiateDrag(tempGridObject);
+            }
         }
 
         if (clickAction.WasReleasedThisFrame() && dragging)
         {
             StopDrag();
+        }
+
+        if (rotateAction.WasPressedThisFrame() && dragging)
+        {
+            draggedItemDir = PlacedItem.GetNextDir(draggedItemDir);
+            draggedTransform.rotation *= Quaternion.Euler(0, 0, PlacedItem.GetRotationAngle(draggedItemDir));
+            print(draggedItemDir);
         }
 
         if (dragging)
@@ -69,20 +84,19 @@ public class InventoryController : MonoBehaviour
 
         grid.VisualizeGrid();
     }
-
-    private bool PlaceGridObject(Vector3 worldPosition, Item item)
+    private bool PlaceGridObject(Vector3 worldPosition, Item item, PlacedItem.Dir? dir = null)
     {
-        grid.GetGridPos(worldPosition, out int x, out int y);
+        grid.GetGridPosFromWorld(worldPosition, out int x, out int y);
 
-        return PlaceGridObject(x, y, item);
+        return PlaceGridObject(x, y, item, dir ?? item.defaultDir);
     }
-    private bool PlaceGridObject(int x, int y, Item item)
+    private bool PlaceGridObject(int x, int y, Item item, PlacedItem.Dir? dir = null)
     {
-        if (grid.AreCellsEmpty(item.GetOccupiedCells(new Vector2Int(x, y))))
+        if (grid.AreCellsEmpty(item.GetOccupiedCells(new Vector2Int(x, y), dir ?? item.defaultDir)))
         {
-            PlacedItem placedItem = PlacedItem.Create(grid.GetWorldPosFromCell(x, y), new Vector2Int(x, y), item);
-
-            foreach (Vector2Int cell in item.GetOccupiedCells(new Vector2Int(x, y)))
+            Vector2Int offset = item.GetDirPosOffset(dir ?? item.defaultDir);
+            PlacedItem placedItem = PlacedItem.Create(grid.GetWorldPosFromCell(x, y) + new Vector3(offset.x, offset.y) * grid.GetCellSize(), new Vector2Int(x, y), item, dir ?? item.defaultDir);
+            foreach (Vector2Int cell in item.GetOccupiedCells(new Vector2Int(x, y), dir ?? item.defaultDir))
             {
                 GridObject gridObject = grid.GetGridObject(cell.x, cell.y);
                 gridObject.SetPlacedItem(placedItem);
@@ -98,33 +112,40 @@ public class InventoryController : MonoBehaviour
     {
         if (!gridObject.HasPlacedItem()) {return;}
         selectedItem = gridObject.GetPlacedItem().GetItem();
+        draggedItemDir = gridObject.GetPlacedItem().dir;
 
         dragging = true;
 
         Destroy(gridObject.GetPlacedItem().gameObject);
         gridObject.ClearPlacedItem();
 
+        Vector2Int offset = selectedItem.GetDirPosOffset(draggedItemDir);
         draggedTransform = InstantiatePlacedObject(selectedItem.inventoryPrefab,
-                 grid.GetWorldPosFromCell(gridObject.GetCell().x, gridObject.GetCell().y),
-                 Quaternion.identity, grid.origin).transform;
+                grid.GetWorldPosFromCell(gridObject.GetCell().x, gridObject.GetCell().y) + new Vector3(offset.x, offset.y)*grid.GetCellSize(),
+                Quaternion.Euler(0, 0, PlacedItem.GetRotationAngle(draggedItemDir)), grid.origin).transform;
 
         startCell = gridObject.GetCell();
     }
 
     private void Drag()
     {
-        grid.GetGridPos(Utils.GetMouseWorldPosition(), out int x, out int y);
-        draggedTransform.position = grid.GetWorldPosFromCell(x, y);
+        grid.GetGridPosFromWorld(Utils.GetMouseWorldPosition(), out int x, out int y);
+        
+        if (x != -1 && grid.CanPlaceThere(x, y, selectedItem, draggedItemDir))
+        {
+            Vector2Int offset = selectedItem.GetDirPosOffset(draggedItemDir);
+            draggedTransform.position = grid.GetWorldPosFromCell(x, y) + new Vector3(offset.x, offset.y) * grid.GetCellSize();   
+        }
     }
 
     private void StopDrag()
     {
-        grid.GetGridPos(Utils.GetMouseWorldPosition(), out int x, out int y);
+        grid.GetGridPosFromWorld(Utils.GetMouseWorldPosition(), out int x, out int y);
         Destroy(draggedTransform.gameObject);
 
-        if (!PlaceGridObject(x, y, selectedItem))
+        if (!PlaceGridObject(x, y, selectedItem, draggedItemDir))
         {
-            PlaceGridObject(startCell.x, startCell.y, selectedItem);
+            PlaceGridObject(startCell.x, startCell.y, selectedItem, draggedItemDir);
         }
 
         dragging = false;

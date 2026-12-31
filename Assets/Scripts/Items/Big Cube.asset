@@ -17,3 +17,4 @@ MonoBehaviour:
   inventoryPrefab: {fileID: 6030109786202885327, guid: 46f574066ef313e4da3f54c04bfae313, type: 3}
   width: 2
   height: 1
+  defaultDir: 0

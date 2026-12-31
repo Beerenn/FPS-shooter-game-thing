@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Xml.Serialization;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class Grid
@@ -85,33 +87,48 @@ public class Grid
     {
         return new Vector3(x, y) * cellSize;
     }
-    public void GetLocalPos(Vector3 position, out int x, out int y)
+    public void GetGridPosFromLocal(Vector3 position, out int x, out int y)
     {
-        x = Mathf.FloorToInt((position.x / cellSize) + cellSize/2);
-        y = Mathf.FloorToInt((position.y / cellSize) + cellSize/2);
+        int tempx = Mathf.FloorToInt((position.x / cellSize) + cellSize/2);
+        int tempy = Mathf.FloorToInt((position.y / cellSize) + cellSize/2);
+
+        if (IsValidCell(tempx, tempy))
+        {
+            x = tempx;
+            y = tempy;
+        }
+        else
+        {
+            x = -1;
+            y = -1;
+        }
+    }
+    public float GetCellSize()
+    {
+        return cellSize;
     }
 
-    public void GetGridPos(Vector3 worldPos, out int x, out int y)
+    public void GetGridPosFromWorld(Vector3 worldPos, out int x, out int y)
     {
-        GetLocalPos(origin.InverseTransformPoint(worldPos), out x, out y);
+        GetGridPosFromLocal(origin.InverseTransformPoint(worldPos), out x, out y);
     }
 
     public void SetValue(int x, int y, int value)
     {
-        if (isValidCell(x, y))
+        if (IsValidCell(x, y))
         {
             gridArray[x, y] = value;
         }
     }
     public void SetValue(Vector3 worldPosition, int value)
     {
-        GetGridPos(worldPosition, out int x, out int y);
+        GetGridPosFromWorld(worldPosition, out int x, out int y);
         SetValue(x, y, value);
     }
 
     public int GetValue(int x, int y)
     {
-        if (isValidCell(x, y))
+        if (IsValidCell(x, y))
         {
             return gridArray[x, y];
         }
@@ -123,18 +140,30 @@ public class Grid
 
     public int GetValue(Vector3 worldPosition)
     {
-        GetGridPos(worldPosition, out int x, out int y);
+        GetGridPosFromWorld(worldPosition, out int x, out int y);
         return GetValue(x, y);
     }
 
-    public bool isValidCell(int x, int y)
+    public bool IsValidCell(int x, int y)
     {
         return x >= 0 && y >= 0 && x < width && y < height;
+    }
+    public bool CanPlaceThere(int x, int y, Item item, PlacedItem.Dir? dir = null)
+    {
+        foreach (Vector2Int cell in item.GetOccupiedCells(new Vector2Int(x,y), dir ?? item.defaultDir))
+        {
+            if (!IsValidCell(cell.x, cell.y))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public GridObject GetGridObject(int x, int y)
     {
-        if (isValidCell(x, y))
+        if (IsValidCell(x, y))
         {
             return gridObjectsArray[x, y];
         }
@@ -146,7 +175,7 @@ public class Grid
 
     public GridObject GetGridObject(Vector3 worldPosition)
     {
-        GetGridPos(worldPosition, out int x, out int y);
+        GetGridPosFromWorld(worldPosition, out int x, out int y);
         return GetGridObject(x, y);
     }
 

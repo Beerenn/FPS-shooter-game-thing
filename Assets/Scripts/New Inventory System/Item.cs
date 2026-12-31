@@ -4,45 +4,55 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Item", menuName = "Scriptable Objects/Item")]
 public class Item : ScriptableObject
 {
-    public static Dir GetNextDir(Dir dir)
-    {
-        switch (dir)
-        {
-            default: 
-            case Dir.up: return Dir.right;
-            case Dir.right: return Dir.down;
-            case Dir.down: return Dir.left;
-            case Dir.left: return Dir.up;
-        }
-    }
-
-    public enum Dir
-    {
-        right,
-        down,
-        left,
-        up
-    }
-
     public GameObject equipPrefab;
     public GameObject dropPrefab;
     public GameObject inventoryPrefab;
 
     public int width = 1;
     public int height = 1;
+    public PlacedItem.Dir defaultDir = PlacedItem.Dir.right;
 
-    public List<Vector2Int> GetOccupiedCells(Vector2Int offset)
+    public List<Vector2Int> GetOccupiedCells(Vector2Int offset, PlacedItem.Dir dir)
     {
         List<Vector2Int> occupiedCells = new List<Vector2Int>();
 
-        for (int x = 0; x < width; x++)
+        switch (dir)
         {
-            for (int y = 0; y < height; y++)
-            {
-                occupiedCells.Add(new Vector2Int(x, y) + offset);
-            }
+            default:
+            case PlacedItem.Dir.up: 
+            case PlacedItem.Dir.down:
+                for (int x = 0; x < height; x++)
+                {
+                    for (int y = 0; y <width; y++)
+                    {
+                        occupiedCells.Add(new Vector2Int(x, y) + offset);
+                    }
+                }
+                break;
+            case PlacedItem.Dir.right:
+            case PlacedItem.Dir.left:
+                for (int x = 0; x < width; x++)
+                {
+                    for (int y = 0; y < height; y++)
+                    {
+                        occupiedCells.Add(new Vector2Int(x, y) + offset);
+                    }
+                }
+                break;
         }
 
         return occupiedCells;
+    }
+
+    public Vector2Int GetDirPosOffset(PlacedItem.Dir dir)
+    {
+        switch (dir)
+        {
+            default: 
+            case PlacedItem.Dir.up: return new Vector2Int(0, width);
+            case PlacedItem.Dir.right:  return new Vector2Int(0, 0);
+            case PlacedItem.Dir.down:  return new Vector2Int(height, 0);
+            case PlacedItem.Dir.left:  return new Vector2Int(width, height);
+        }
     }
 }
