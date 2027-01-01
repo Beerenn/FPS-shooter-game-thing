@@ -227,6 +227,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3f828c4fb25523408c7a265b58afcfd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlacedItem
+  boundingBox: {fileID: 7470644122980984406}
+  boundingBoxNormal: {fileID: 2100000, guid: c318c89dfba2b0547a4f1d2cc49b5e4c, type: 2}
+  boundingBoxRed: {fileID: 2100000, guid: f2931155111c64346bd6c71559dd1d0c, type: 2}
+  dir: 0
 --- !u!1 &7480975629111277363
 GameObject:
   m_ObjectHideFlags: 0

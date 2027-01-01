@@ -10,7 +10,7 @@ public class Inventory : MonoBehaviour
 
     void Start()
     {
-       grid = new Grid(transform, width, height, cellSize);
+        grid = new Grid(transform, width, height, cellSize);
     }
 
     void Update()

@@ -34,8 +34,8 @@ public class Grid
             {
                 gridObjectsArray[x, y] = new GridObject();
 
-                gridObjectsArray[x, y].Initialize(this, new Vector2Int(x,y));
-                
+                gridObjectsArray[x, y].Initialize(this, new Vector2Int(x, y));
+
             }
         }
     }
@@ -69,7 +69,7 @@ public class Grid
     {
         Vector3 cornerPos = GetWorldPosFromCell(width, height);
 
-        Vector3 gridCenter= new Vector3(
+        Vector3 gridCenter = new Vector3(
             x: (cornerPos.x + origin.position.x) / 2,
             y: (cornerPos.y + origin.position.y) / 2,
             z: (cornerPos.z + origin.position.z) / 2
@@ -89,8 +89,8 @@ public class Grid
     }
     public void GetGridPosFromLocal(Vector3 position, out int x, out int y)
     {
-        int tempx = Mathf.FloorToInt((position.x / cellSize) + cellSize/2);
-        int tempy = Mathf.FloorToInt((position.y / cellSize) + cellSize/2);
+        int tempx = Mathf.FloorToInt((position.x / cellSize) + cellSize / 2);
+        int tempy = Mathf.FloorToInt((position.y / cellSize) + cellSize / 2);
 
         if (IsValidCell(tempx, tempy))
         {
@@ -150,7 +150,7 @@ public class Grid
     }
     public bool CanPlaceThere(int x, int y, Item item, PlacedItem.Dir? dir = null)
     {
-        foreach (Vector2Int cell in item.GetOccupiedCells(new Vector2Int(x,y), dir ?? item.defaultDir))
+        foreach (Vector2Int cell in item.GetOccupiedCells(new Vector2Int(x, y), dir ?? item.defaultDir))
         {
             if (!IsValidCell(cell.x, cell.y))
             {

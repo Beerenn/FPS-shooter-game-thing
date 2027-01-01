@@ -17,7 +17,7 @@ public class Utils : MonoBehaviour
         textMesh.fontSize = fontSize;
         textMesh.color = color;
         textMesh.anchor = textAnchor;
-        
+
         return textMesh;
     }
 
@@ -40,7 +40,7 @@ public class Utils : MonoBehaviour
     {
         Ray ray = cam.ScreenPointToRay(screenPos);
         RaycastHit hit;
-        
+
         if (!Physics.Raycast(ray, out hit))
         {
             return Vector3.positiveInfinity;
