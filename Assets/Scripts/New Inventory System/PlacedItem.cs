@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.Playables;
 
 public class PlacedItem : MonoBehaviour
 {
@@ -9,13 +11,58 @@ public class PlacedItem : MonoBehaviour
         left,
         up
     }
+    
+    [Serializable]
+    public class SaveObject
+    {
+        public Transform boundingBox;
+        public Material boundingBoxNormal;
+        public Material boundingBoxRed;
+        public MeshRenderer boundingBoxMaterialRef;
+        public Item item;
+        public Vector2Int origin;
+        public Dir dir;
+    }
+
+    public SaveObject Save()
+    {
+        SaveObject newSavObj = new()
+        {
+            boundingBox = boundingBox,
+            boundingBoxNormal = boundingBoxNormal,
+            boundingBoxRed = boundingBoxRed,
+            boundingBoxMaterialRef = boundingBoxMaterialRef,
+
+            item = item,
+            origin = origin,
+            dir = dir,
+        };
+
+        return newSavObj;
+    }
+
+    public void Load(SaveObject saveObject)
+    {
+            boundingBox = saveObject.boundingBox;
+            boundingBoxNormal = saveObject.boundingBoxNormal;
+            boundingBoxRed = saveObject.boundingBoxRed;
+            boundingBoxMaterialRef = saveObject.boundingBoxMaterialRef;
+
+            item = saveObject.item;
+            origin = saveObject.origin;
+            dir = saveObject.dir;
+    }
+
 
     [SerializeField] private Transform boundingBox;
     [SerializeField] private Material boundingBoxNormal;
     [SerializeField] private Material boundingBoxRed;
     MeshRenderer boundingBoxMaterialRef;
+    private Item item;
+    private Vector2Int origin;
+    public Dir dir;
 
-    void Start()
+    void Awake()
     {
         boundingBoxMaterialRef = boundingBox.GetComponent<MeshRenderer>();
     }
@@ -60,8 +107,7 @@ public class PlacedItem : MonoBehaviour
 
     public void SetBoundingColorRed(bool isRed)
     {
-        if (IsRed() == isRed) return;
-        if (isRed && boundingBoxMaterialRef != null)
+        if (isRed)
         {
             boundingBoxMaterialRef.material = boundingBoxRed;
         }
@@ -76,11 +122,6 @@ public class PlacedItem : MonoBehaviour
         if (boundingBoxRed == null) return false;
         return boundingBoxMaterialRef.material == boundingBoxRed;
     }
-
-
-    private Item item;
-    private Vector2Int origin;
-    public Dir dir;
 
     public Item GetItem()
     {

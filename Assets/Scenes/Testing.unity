@@ -128,9 +128,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1722482258}
-  - component: {fileID: 1722482259}
   - component: {fileID: 1722482260}
   - component: {fileID: 1722482261}
+  - component: {fileID: 1722482262}
   m_Layer: 0
   m_Name: testy
   m_TagString: Untagged
@@ -147,28 +147,12 @@ Transform:
   m_GameObject: {fileID: 1722482257}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.272, y: 0.647, z: 0}
+  m_LocalPosition: {x: 0, y: 0.826, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1722482259
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1722482257}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e2848edb30d6d944891f7c4fdffdbbcf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TestingGrid
-  width: 5
-  height: 5
-  cellSize: 0.25
-  testItem: {fileID: 11400000, guid: 441348791928c08438368b0d362c5516, type: 2}
 --- !u!65 &1722482260
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -188,8 +172,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 7.883706, y: 3.127285, z: 0.099999905}
-  m_Center: {x: -3.4418535, y: 1.0636423, z: -1}
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1722482261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,6 +204,21 @@ MonoBehaviour:
   m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &1722482262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1722482257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34615ddf2eca6e34ebd47aa560e362b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  width: 5
+  height: 5
+  cellSize: 0.25
 --- !u!1 &1755528078
 GameObject:
   m_ObjectHideFlags: 0
@@ -232,6 +231,8 @@ GameObject:
   - component: {fileID: 1755528080}
   - component: {fileID: 1755528079}
   - component: {fileID: 1755528082}
+  - component: {fileID: 1755528083}
+  - component: {fileID: 1755528084}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -357,6 +358,34 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1755528083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755528078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2848edb30d6d944891f7c4fdffdbbcf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestingGrid
+  testItem1:
+  - {fileID: 11400000, guid: 441348791928c08438368b0d362c5516, type: 2}
+  - {fileID: 11400000, guid: a5750d1becc8566468d06132fdee2a62, type: 2}
+  - {fileID: 11400000, guid: 443dbe201999c4a48b7d187de4b73c2e, type: 2}
+--- !u!114 &1755528084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755528078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5dff2b1f19db424299d762a4ebbc676, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveSystem
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

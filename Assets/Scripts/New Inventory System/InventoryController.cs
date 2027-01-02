@@ -1,19 +1,17 @@
+using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class InventoryController : MonoBehaviour
 {
-    Grid grid;
+    public static InventoryController Instance {get; private set;}
 
-    [SerializeField] private int width;
-    [SerializeField] private int height;
-    [SerializeField] private float cellSize;
-    [SerializeField] private Item testItem;
+    [SerializeField] private List<Item> testItem1;
     private Item selectedItem;
-    private Transform draggedTransform;
     private PlacedItem.Dir draggedItemDir;
     private Vector2Int mouseOffset;
     private PlacedItem draggedVisual;
-
+    private Grid grid;
     private PlayerInput input;
     private InputAction clickAction;
     private InputAction useAction;
@@ -24,17 +22,13 @@ public class InventoryController : MonoBehaviour
 
     private InputActionMap Inventory;
 
-
     private bool dragging;
-
     private Vector2Int startCell;
-    private Vector2Int startOffset;
 
     void Awake()
     {
-        grid = new Grid(transform, width, height, cellSize);
+        Instance = this;
     }
-
     void Start()
     {
         input = FindAnyObjectByType<PlayerInput>();
@@ -51,37 +45,42 @@ public class InventoryController : MonoBehaviour
 
     void Update()
     {
-        if (useAction.WasPressedThisFrame())
-        {
-            grid.GetGridPosFromWorld(Utils.GetMouseWorldPosition(), out int x, out int y);
-            PlaceGridObject(grid.GetWorldPosFromCell(x, y), testItem);
+        Vector3 mouseWorldPos = Utils.GetMouseWorldPosition(out RaycastHit hit);
+        if (hit.transform != null) {
+            grid = hit.transform.GetComponent<Inventory>().GetGrid();
         }
 
-        if (clickAction.WasPressedThisFrame())
+        bool gridExists = grid != null;
+        if (useAction.WasPressedThisFrame() && gridExists)
         {
-            GridObject tempGridObject = grid.GetGridObject(Utils.GetMouseWorldPosition());
+            grid.GetGridPosFromWorld(mouseWorldPos, out int x, out int y);
+            
+            PlaceGridObject(grid.GetWorldPosFromCell(x, y), testItem1[Random.Range(0, testItem1.Count)]);
+        }
+
+        if (clickAction.WasPressedThisFrame() && gridExists)
+        {
+            GridObject tempGridObject = grid.GetGridObject(mouseWorldPos);
             if (tempGridObject != null)
             {
                 InitiateDrag(tempGridObject);
             }
         }
 
-        if (clickAction.WasReleasedThisFrame() && dragging)
+        if (clickAction.WasReleasedThisFrame() && dragging && gridExists)
         {
             StopDrag();
         }
 
-        if (rotateAction.WasPressedThisFrame() && dragging)
+        if (rotateAction.WasPressedThisFrame() && dragging && gridExists)
         {
             Rotate();
         }
 
-        if (dragging)
+        if (dragging && gridExists)
         {
             Drag();
         }
-
-        grid.VisualizeGrid();
     }
 
     private Vector2Int GetCurrentDragOrigin()
@@ -142,6 +141,8 @@ public class InventoryController : MonoBehaviour
                 gridObject.SetPlacedItem(placedItem);
             }
 
+            grid.GetInventory().AddItem(placedItem);
+
             return true;
         }
 
@@ -163,8 +164,7 @@ public class InventoryController : MonoBehaviour
             startCell + selectedItem.GetDirCellOffset(draggedItemDir)
         );
 
-        dragging = true;
-
+        grid.GetInventory().RemoveItem(placedItem);
         Destroy(placedItem.gameObject);
 
         draggedVisual = PlacedItem.Create(
@@ -173,6 +173,14 @@ public class InventoryController : MonoBehaviour
             selectedItem,
             draggedItemDir
         );
+
+        
+        dragging = true;
+        foreach (Vector2Int cell in placedItem.GetItem().GetOccupiedCells(
+            placedItem.GetOrigin(), placedItem.dir))
+        {
+            grid.GetGridObject(cell.x, cell.y).ClearPlacedItem();
+        }
     }
     private Vector3 GetItemWorldPosition(Vector2Int origin, PlacedItem.Dir dir)
     {
@@ -191,19 +199,12 @@ public class InventoryController : MonoBehaviour
         );
         
         Vector2Int mouseCell = new Vector2Int(x, y);
-
-        Vector2Int origin = mouseCell
-            - mouseOffset
-            + selectedItem.GetDirCellOffset(draggedItemDir);
-
-        draggedVisual.transform.position =
-            GetItemWorldPosition(origin, draggedItemDir);
         
         if (x == -1 || y == -1) {
             draggedVisual.SetBoundingColorRed(true);
             return;
         }
-        else if (!grid.AreCellsEmpty(draggedVisual.GetItem().GetOccupiedCells(new Vector2Int(x, y), draggedVisual.dir)))
+        else if (!grid.AreCellsEmpty(draggedVisual.GetItem().GetOccupiedCells(new Vector2Int(draggedVisual.GetOrigin().x, draggedVisual.GetOrigin().y), draggedVisual.dir)))
         {
             draggedVisual.SetBoundingColorRed(true);
         }
@@ -211,19 +212,27 @@ public class InventoryController : MonoBehaviour
         {
             draggedVisual.SetBoundingColorRed(false);
         }
+        
+        Vector2Int origin = mouseCell
+            - mouseOffset
+            + selectedItem.GetDirCellOffset(draggedItemDir);
+
+        draggedVisual.transform.position =
+            GetItemWorldPosition(origin, draggedItemDir);
+    
     }
 
-    private Vector2Int GetObjectOriginCell(PlacedItem placedItem)
-    {
-        Vector2Int objectCell;
+    // private Vector2Int GetObjectOriginCell(PlacedItem placedItem)
+    // {
+    //     Vector2Int objectCell;
 
-        grid.GetGridPosFromWorld(placedItem.transform.position, out int x, out int y);
+    //     grid.GetGridPosFromWorld(placedItem.transform.position, out int x, out int y);
 
-        objectCell = new Vector2Int(x, y);
-        objectCell += placedItem.GetItem().GetDirCellOffset(placedItem.dir);
+    //     objectCell = new Vector2Int(x, y);
+    //     objectCell += placedItem.GetItem().GetDirCellOffset(placedItem.dir);
 
-        return objectCell;
-    }
+    //     return objectCell;
+    // }
 
     private void StopDrag()
     {
@@ -248,9 +257,5 @@ public class InventoryController : MonoBehaviour
 
         draggedVisual = null;
         dragging = false;
-    }
-    public static void DestroyPlacedObject(GameObject toDestroy)
-    {
-        Destroy(toDestroy);
     }
 }

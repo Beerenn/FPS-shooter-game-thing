@@ -23,23 +23,29 @@ public class Utils : MonoBehaviour
 
     public static Vector3 GetMouseWorldPosition()
     {
-        Vector3 vec = GetMouseWorldPositionWithZ(Mouse.current.position.ReadValue(), Camera.main);
+        Vector3 vec = GetMouseWorldPositionWithZ(Mouse.current.position.ReadValue(), Camera.main, out RaycastHit hit);
+        vec.z = 0f;
+        return vec;
+    }
+    public static Vector3 GetMouseWorldPosition(out RaycastHit hit)
+    {
+        Vector3 vec = GetMouseWorldPositionWithZ(Mouse.current.position.ReadValue(), Camera.main, out hit);
         vec.z = 0f;
         return vec;
     }
 
     public static Vector3 GetMouseWorldPositionWithZ()
     {
-        return GetMouseWorldPositionWithZ(Mouse.current.position.ReadValue(), Camera.main);
+        return GetMouseWorldPositionWithZ(Mouse.current.position.ReadValue(), Camera.main, out RaycastHit hit);
     }
     public static Vector3 GetMouseWorldPositionWithZ(Camera worldCamera)
     {
-        return GetMouseWorldPositionWithZ(Mouse.current.position.ReadValue(), worldCamera);
+        return GetMouseWorldPositionWithZ(Mouse.current.position.ReadValue(), worldCamera, out RaycastHit hit);
     }
-    public static Vector3 GetMouseWorldPositionWithZ(Vector2 screenPos, Camera cam)
+    public static Vector3 GetMouseWorldPositionWithZ(Vector2 screenPos, Camera cam, out RaycastHit hit)
     {
         Ray ray = cam.ScreenPointToRay(screenPos);
-        RaycastHit hit;
+        
 
         if (!Physics.Raycast(ray, out hit))
         {

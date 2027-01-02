@@ -54,12 +54,6 @@ public class Item : ScriptableObject
 
             case PlacedItem.Dir.down:
                 return new Vector2Int(height, 0);
-
-            case PlacedItem.Dir.left:
-                return new Vector2Int(width + 1, height);
-
-            case PlacedItem.Dir.up:
-                return new Vector2Int(0, width);
         }
     }
     public Vector2Int GetDirCellOffset(PlacedItem.Dir dir)
@@ -71,13 +65,7 @@ public class Item : ScriptableObject
                 return new Vector2Int(0, 0);
 
             case PlacedItem.Dir.down:
-                return new Vector2Int(-height + 1, 0);
-
-            case PlacedItem.Dir.left:
-                return new Vector2Int(-width + 1, -height + 1);
-
-            case PlacedItem.Dir.up:
-                return new Vector2Int(0, -width + 1);
+                return new Vector2Int(0, 0);
         }
     }
     public Vector2Int RotateCellOffset(Vector2Int offset, PlacedItem.Dir from, PlacedItem.Dir to)

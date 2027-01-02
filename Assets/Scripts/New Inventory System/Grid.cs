@@ -1,10 +1,9 @@
 using System.Collections.Generic;
-using System.Xml.Serialization;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class Grid
 {
+    private Inventory inventory;
     public Transform origin;
     private int width;
     private int height;
@@ -12,8 +11,9 @@ public class Grid
     private int[,] gridArray;
     private GridObject[,] gridObjectsArray;
 
-    public Grid(Transform origin, int width, int height, float cellSize)
+    public Grid(Inventory inventory, Transform origin, int width, int height, float cellSize)
     {
+        this.inventory = inventory;
         this.origin = origin;
         this.width = width;
         this.height = height;
@@ -24,6 +24,11 @@ public class Grid
 
         InitializeGridObjectsArray();
         AdjustBackCollider();
+    }
+
+    public Inventory GetInventory()
+    {
+        return inventory;
     }
 
     private void InitializeGridObjectsArray()
